@@ -1,17 +1,15 @@
-import { axios } from '../utils'
+import { checkTicket as checkTicketSupabase, updateTicketPass } from '../supabase/ticket'
 
 export async function checkTicket(tid: string) {
-  const response = await axios.post('/ticket/check/', { code: tid })
-  return response.data
+  const result = await checkTicketSupabase(tid)
+  return result
 }
 
 export async function getNotPurchasedTickets(sc_id: string) {
-  const response = await axios.post('/schedule/ticket/select', { sc_id })
-  return response.data?.data?.ticket?.map((ticket: any) => ticket.seat)
+  return []
 }
 
 export async function updateTicket(t_id: string, seat: string, passed: boolean) {
-  const data = JSON.stringify([{ seat, pass: Number(passed) }])
-  const response = await axios.post(`/trip/get/${t_id}/ticket/edit`, { data })
-  return response
+  const result = await updateTicketPass(t_id, seat, passed)
+  return result
 }

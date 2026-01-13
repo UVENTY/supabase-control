@@ -1,7 +1,13 @@
-import { axios } from '../utils';
+import { getScheduleById } from '../supabase/schedule'
 
 export default async function getEvent(id: number | string) {
-  const response = await axios.get('/data', { params: { fields: 2, key: id } })
-  const event = response.data?.data?.data?.schedule?.[id]
-  return { id, ...event }
+  const { data: event, error } = await getScheduleById(id)
+  if (error || !event) {
+    console.warn('Could not load event details:', (error as any)?.message || 'Event not found')
+    return { id }
+  }
+  return { 
+    id: event.id_schedule || id, 
+    ...event 
+  }
 }

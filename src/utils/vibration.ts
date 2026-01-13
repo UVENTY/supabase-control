@@ -1,24 +1,16 @@
-/**
- * Утилитарная функция для вибрации устройства
- * @param duration - длительность вибрации в миллисекундах или паттерн
- * @returns boolean - true если вибрация выполнена, false если не поддерживается
- */
-export const vibrate = (duration: number | number[] = 200): boolean => {
+﻿export const vibrate = (duration: number | number[] = 200): boolean => {
   try {
-    if (window.navigator && window.navigator.vibrate) {
-      return window.navigator.vibrate(duration);
+    if (typeof window !== 'undefined' && window.navigator && 'vibrate' in window.navigator) {
+      const result = window.navigator.vibrate(duration);
+      return result;
+    } else {
+      return false;
     }
-    return false;
   } catch (error) {
-    console.warn('Вибрация не поддерживается:', error);
     return false;
   }
 };
 
-/**
- * Проверяет, поддерживается ли вибрация в браузере
- * @returns boolean - true если вибрация поддерживается
- */
 export const isVibrationSupported = (): boolean => {
   return !!(window.navigator && window.navigator.vibrate);
 }; 

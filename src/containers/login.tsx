@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import styled from 'styled-components';
 import { Button, Container, Input, Text } from '../components';
 import login from '../api/auth';
 import Spinner from '../components/spinner';
@@ -30,11 +29,11 @@ export default function Login(props: {
         }
       }}
     >
-      <Container align='center'>
+      <Container $align='center'>
         <input type='hidden' name='type' value='e-mail' />
         <Input name='login' placeholder='Login' onChange={() => setError('')} autoFocus />
         <Input name='password' placeholder='Password' type='password' onChange={() => setError('')} />
-        {!!error && <Text status='error'>{error}</Text>}
+        {!!error && <Text $status='error'>{error}</Text>}
         <Button type='submit' style={{ marginTop: 20 }} disabled={pending}>
           {pending ? <Spinner size={16} /> : 'Sign In'}
         </Button>

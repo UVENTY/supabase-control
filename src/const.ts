@@ -1,3 +1,7 @@
-export const API_URL = process.env.REACT_APP_API_URL
-export const ADMIN_TOKEN = process.env.REACT_APP_ADMIN_TOKEN
-export const ADMIN_U_HASH = process.env.REACT_APP_ADMIN_U_HASH
+// Старые константы удалены - теперь используется Supabase
+// Supabase URL и ключи настраиваются через переменные окружения:
+// REACT_APP_SUPABASE_URL
+// REACT_APP_SUPABASE_ANON_KEY
+// Эти переменные используются в src/supabase/client.js
+
+export {}

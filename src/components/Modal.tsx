@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Modal({
   open,
-  status, // 'success' | 'error'
+  status,
   message,
   onClose,
 }: {

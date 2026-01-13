@@ -37,16 +37,19 @@ export default function Search(props: {
 
   const [modal, setModal] = useState<{open: boolean, status: 'success'|'error', message: string}>({open: false, status: 'success', message: ''});
 
-  // Показываем модальное окно только при изменении статуса билета
   useEffect(() => {
     if (ticket && ticket.status === 'error') {
       setModal({open: true, status: 'error', message: 'Error'});
     }
-  }, [ticket?.status === 'error']);
+  }, [ticket]);
 
-  // Функция для показа модального окна успеха при изменении статуса
   const showSuccessModal = () => {
     setModal({open: true, status: 'success', message: 'Successfully'});
+    try {
+      vibrate(150);
+    } catch (e) {
+
+    }
   };
 
   const isScan = searchType === 'scan'
@@ -63,8 +66,8 @@ export default function Search(props: {
         }}
       />
 
-      <Title>Event #{props.eventId}</Title>
-      <Text size='12px' status='hint'>{props.username}</Text>
+      <Title>Event #{props.eventId === 'ALL EVENTS' || props.eventId === 'All events' ? 'ALL' : props.eventId}</Title>
+      <Text $size='12px' $status='hint'>{props.username}</Text>
       <Button onClick={() => {
         vibrate(50);
         setSearhType?.(searchType === 'scan' ? 'input' : 'scan')
@@ -76,7 +79,6 @@ export default function Search(props: {
             formats={formats}
             onScan={(result) => {
               if (result[0]?.rawValue) {
-                // Вибрация при сканировании QR-кода
                 vibrate(200);
                 props.search?.(result[0]?.rawValue)
               }
@@ -90,29 +92,32 @@ export default function Search(props: {
           />
         </ScanArea>
       }
-      {!ticket && !isLoading && isScan && <Text align='center'>Point the camera at the barcode/QR code part of the ticket to scan</Text>}
+      {!ticket && !isLoading && isScan && <Text $align='center'>Point the camera at the barcode/QR code part of the ticket to scan</Text>}
       {isLoading && <>
-        <Text align='center'><Spinner size={16} /> Loading</Text>
+        <Text $align='center'><Spinner size={16} /> Loading</Text>
       </>}
       {!isLoading && ticket && <Container style={{ justifyContent: 'space-between', flexDirection: 'row', minHeight: 0 }}>
+        {!!ticket?.section && <div>
+          <Text $status='hint' $inline>Section: </Text>
+          <Text $inline>{ticket.section}</Text>
+        </div>}
         {!!ticket?.row && <div>
-          <Text status='hint' inline>Row: </Text>
-          <Text inline>{ticket.row}</Text>
+          <Text $status='hint' $inline>Row: </Text>
+          <Text $inline>{ticket.row}</Text>
         </div>}
         {!!ticket?.seat && <div>
-          <Text status='hint' inline>Seat: </Text>
-          <Text inline>{ticket.seat}</Text>
+          <Text $status='hint' $inline>Seat: </Text>
+          <Text $inline>{ticket.seat}</Text>
         </div>}
         <div>
-          <Text status='hint' inline>Status: </Text>
-          <Text status={ticket.status} inline>{ticket.message}</Text>
+          <Text $status='hint' $inline>Status: </Text>
+          <Text $status={ticket.status} $inline>{ticket.message}</Text>
         </div>
       </Container>}
       {(!isScan && (ticket?.status === 'error' || currentSearch !== searchValue)) &&
         <Button
         
           onClick={() => {
-            // Вибрация при нажатии кнопки поиска
             vibrate(100);
             props.search?.(searchValue)
           }}
@@ -123,9 +128,8 @@ export default function Search(props: {
       }
         {ticket && ticket.status !== 'error' && <Button
           disabled={!ticket || isLoading}
-          onClick={() => {
-            // Вибрация при изменении статуса билета
-            vibrate(150);
+          onClick={(e) => {
+            vibrate(100);
             props.togglePassed?.(ticket, showSuccessModal)
           }}
         >
